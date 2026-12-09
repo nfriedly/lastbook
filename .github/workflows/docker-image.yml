@@ -22,11 +22,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check image contents
-        run: bash packaging/docker/check_image.sh
-
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
+
+      - name: Check image contents
+        run: bash packaging/docker/check_image.sh
 
       - name: Docker metadata
         id: meta
