@@ -56,9 +56,11 @@ setTimeout(() => { console.log('FAIL timed out'); done(1) }, 30000).unref();
 let port;
 for (let i = 0; i < 100 && !port; i++) {
   await sleep(100);
-  try { port = readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0] } catch { }
+  try { port = readFileSync(path.join(profile, 'DevToolsActivePort'), 'utf8').trim().split(/\r?\n/)[0] } catch { }
 }
+if (!port) { console.log('skip: browser did not expose DevTools'); done(2) }
 const page = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t => t.type === 'page');
+if (!page) { console.log('skip: no DevTools page target'); done(2) }
 const ws = new WebSocket(page.webSocketDebuggerUrl);
 await new Promise(r => ws.addEventListener('open', r));
 let n = 0;

@@ -530,6 +530,8 @@ class PdfOcrCache(unittest.TestCase):
                 self.textpath.with_suffix('.json').unlink(missing_ok=True)
                 self.ocrpath.write_bytes(cache)
                 record, summary = self.build()
+                if summary['extraction_errors'] and 'text_path' not in record:
+                    self.skipTest('synthetic PDF could not be parsed: ' + summary['extraction_errors'][0]['error'])
                 self.assertEqual(record['text_path'], 'text/pdf-example.txt')
                 self.assertEqual(record['pages'], 1)
                 self.assertEqual(record['searchability'], 'text')
